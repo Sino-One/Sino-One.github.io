@@ -148,3 +148,8 @@ dialog{border:0;padding:0;color:var(--encre);background:var(--fond)}dialog::back
 #fen{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--doux);border-radius:4px;background:var(--fond);font-size:16px}
 #trait{height:44px;margin-right:16px;padding:0 8px;border:1.5px solid var(--doux);border-radius:4px;background:var(--fond);font-size:16px}
 @media(max-width:480px){#fiche .demo .duo{gap:8px}}
+.demo label[for=critique]{font-size:14px;font-weight:600}
+.demo textarea{width:100%;margin:4px 0 10px;padding:10px 12px;border:1.5px solid var(--doux);border-radius:4px;background:var(--fond);color:inherit;font:inherit;resize:vertical}
+.choix .puce{width:auto;height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:99px}
+#fiche .demo .jauge{height:14px;margin-top:8px;background:var(--son)}.jauge i{display:block;height:100%;background:var(--vif);transition:width .3s}
+.mots mark{background:var(--cyan);color:var(--noir);padding:0 3px;border-radius:3px}.mots mark.non{background:#ffb3a6}

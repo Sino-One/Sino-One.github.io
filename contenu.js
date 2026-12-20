@@ -53,7 +53,7 @@ const CONTENU = {
      phare      true pour l'afficher en grand en haut (3 au maximum)
      brouillon  true tant que la fiche n'est pas terminée
      texte      facultatif, un paragraphe par élément
-     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs")
+     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs", "turf")
      demo       facultatif, nom d'un fichier du dossier demos/ (ex. "echecs")
      image      facultatif, ex. "photos/mon-projet.jpg"
      liens      facultatif, ex. { "Voir le site": "https://…", "Code": "https://…" } */
@@ -84,6 +84,23 @@ const CONTENU = {
       liens: { "Voir la vidéo": "https://www.facebook.com/letudiant.fr/videos/my-road-le-gps-de-lorientation-/770418907010669/" } },
     { id: "agathe-you", titre: "Agathe You", annee: 2022, domaines: ["web"],
       tags: ["Angular"], resume: "Une application mobile et web, développée chez CBA informatique libérale." },
+    { id: "prediction-turf", titre: "Prédiction turf", annee: 2025, domaines: ["data"], forme: "turf",
+      tags: ["Python", "pandas", "scikit-learn", "XGBoost", "LightGBM", "Tkinter"],
+      resume: "Prédire l'arrivée des courses hippiques, et apprendre à se méfier d'un score trop beau.",
+      texte: [
+        "Le projet commence fin 2024 par douze notebooks sur des courses de 1990 à 2020 : nettoyage, régression logistique, forêts aléatoires, XGBoost, puis une chaîne de quatre modèles qui écarte d'abord les perdants. Il continue en 2025 avec dix ans de courses françaises, une application de bureau qui affiche les probabilités de chaque partant, et un modèle qui classe les chevaux entre eux (LightGBM).",
+        "La première chaîne annonçait 59 % de gagnants parmi les chevaux retenus. Trop beau : elle utilisait des notes de performance très probablement attribuées après la course. À elle seule, l'une d'elles désigne le gagnant 7 fois sur 10. Dans les données de 2025, ce sont les cotes qui semblent garder une trace du résultat.",
+        "Le modèle de classement a donc été remesuré pour ce site, sans les cotes et sans les doublons, sur un échantillon d'une course sur dix. Son premier choix gagne dans 27 % des 9 557 courses de test, contre 12 % au hasard.",
+        "Est-ce assez pour parier ? Non. Sur les 3 026 courses où toutes les cotes sont connues, le favori gagne dans 36 % des cas, le choix du modèle dans 24 %.",
+      ] },
+    { id: "notes-de-cinema", titre: "Notes de cinéma", annee: 2025, domaines: ["data"], demo: "cinema",
+      tags: ["Python", "scikit-learn", "spaCy", "GloVe", "NLP"],
+      resume: "Lire une critique de film et deviner si elle est positive ou négative.",
+      texte: [
+        "Le point de départ : 50 000 critiques IMDB en anglais, déjà classées en positives et négatives. Chaque texte est nettoyé, réduit à ses mots utiles, puis transformé en nombres.",
+        "Plusieurs approches sont comparées sur les mêmes 10 000 critiques de test. Compter les mots en donnant plus de poids aux plus rares (TF-IDF), puis appliquer une régression logistique, donne 88 % de bonnes réponses. Résumer chaque critique par la moyenne de ses vecteurs de mots (GloVe) n'en donne que 80 % : la moyenne efface les mots qui font la différence.",
+        "La démo utilise une version allégée de la première méthode, réentraînée pour tourner dans votre navigateur : 89,5 % sur 9 917 critiques jamais vues. Elle compte les mots sans comprendre les phrases, donc l'ironie et les avis partagés la trompent facilement.",
+      ] },
     { id: "jardin-entreprises", titre: "Jardin d'entreprises", annee: 2021, domaines: ["web"],
       tags: [], resume: "Création de site, automatisation, hébergement et outils de gestion." },
     { id: "easychess", titre: "EasyChess", annee: 2025, domaines: ["data"], phare: true, forme: "echecs", demo: "echecs",

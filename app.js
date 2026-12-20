@@ -50,6 +50,11 @@ const FORMES = {
     c.beginPath(); c.arc(31, 15, 10, 0, 7); c.fill(); c.fillRect(20, 25, 22, 4);
     c.beginPath(); c.moveTo(26, 30); c.quadraticCurveTo(26, 43, 16, 48); c.lineTo(46, 48); c.quadraticCurveTo(36, 43, 36, 30); c.fill(); c.fillRect(11, 50, 40, 7);
   },
+  turf(c) { // un fer à cheval
+    const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#666"); c.strokeStyle = g; c.lineWidth = 11;
+    c.beginPath(); c.moveTo(17, 55); c.bezierCurveTo(4, 30, 8, 9, 31, 9); c.bezierCurveTo(54, 9, 58, 30, 45, 55); c.stroke();
+    c.fillStyle = "#000"; for (const [x, y] of [[13, 41], [10, 29], [15, 17], [47, 17], [52, 29], [49, 41]]) c.fillRect(x - 1.5, y - 1.5, 3, 3);
+  },
   musique(c) {
     const o = [8, 16, 30, 22, 44, 56, 36, 50, 28, 40, 18, 26, 12]; c.lineCap = "round"; c.lineWidth = 2.6;
     o.forEach((h, i) => { c.strokeStyle = i % 3 ? "#fff" : "#aaa"; c.beginPath(); c.moveTo(4 + i * 4.5, 31 - h / 2); c.lineTo(4 + i * 4.5, 31 + h / 2); c.stroke(); });
