@@ -50,6 +50,10 @@ const FORMES = {
     c.beginPath(); c.arc(31, 15, 10, 0, 7); c.fill(); c.fillRect(20, 25, 22, 4);
     c.beginPath(); c.moveTo(26, 30); c.quadraticCurveTo(26, 43, 16, 48); c.lineTo(46, 48); c.quadraticCurveTo(36, 43, 36, 30); c.fill(); c.fillRect(11, 50, 40, 7);
   },
+  treas(c) { // trois piles de pièces
+    const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#777"); c.fillStyle = g;
+    [[6, 3], [23, 5], [40, 7]].forEach(([x, n]) => { for (let i = 0; i < n; i++) { c.beginPath(); c.roundRect(x, 49 - i * 7, 16, 5, 2); c.fill(); } });
+  },
   turf(c) { // un fer à cheval
     const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#666"); c.strokeStyle = g; c.lineWidth = 11;
     c.beginPath(); c.moveTo(17, 55); c.bezierCurveTo(4, 30, 8, 9, 31, 9); c.bezierCurveTo(54, 9, 58, 30, 45, 55); c.stroke();

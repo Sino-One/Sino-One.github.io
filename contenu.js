@@ -53,7 +53,7 @@ const CONTENU = {
      phare      true pour l'afficher en grand en haut (3 au maximum)
      brouillon  true tant que la fiche n'est pas terminée
      texte      facultatif, un paragraphe par élément
-     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs", "turf")
+     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs", "turf", "treas")
      demo       facultatif, nom d'un fichier du dossier demos/ (ex. "echecs")
      image      facultatif, ex. "photos/mon-projet.jpg"
      liens      facultatif, ex. { "Voir le site": "https://…", "Code": "https://…" } */
@@ -100,6 +100,15 @@ const CONTENU = {
         "Le point de départ : 50 000 critiques IMDB en anglais, déjà classées en positives et négatives. Chaque texte est nettoyé, réduit à ses mots utiles, puis transformé en nombres.",
         "Plusieurs approches sont comparées sur les mêmes 10 000 critiques de test. Compter les mots en donnant plus de poids aux plus rares (TF-IDF), puis appliquer une régression logistique, donne 88 % de bonnes réponses. Résumer chaque critique par la moyenne de ses vecteurs de mots (GloVe) n'en donne que 80 % : la moyenne efface les mots qui font la différence.",
         "La démo utilise une version allégée de la première méthode, réentraînée pour tourner dans votre navigateur : 89,5 % sur 9 917 critiques jamais vues. Elle compte les mots sans comprendre les phrases, donc l'ironie et les avis partagés la trompent facilement.",
+      ] },
+    { id: "treas", titre: "Treas", annee: 2023, domaines: ["web"], forme: "treas",
+      tags: ["JavaScript", "React", "Node.js", "Express", "Web3", "Sass"],
+      resume: "Un tableau de bord pour lire la trésorerie d'une adresse crypto, sur plusieurs blockchains à la fois.",
+      texte: [
+        "On colle une adresse publique, et Treas rassemble ce qu'elle possède sur plusieurs réseaux (Ethereum, Polygon, BSC, Avalanche…) : solde total en dollars, détail et variation de chaque jeton, répartition des avoirs. Pour Ethereum et Polygon, il ajoute les entrées et sorties mois par mois. Il ne fait que lire des données publiques : aucune connexion de portefeuille, aucune clé à confier.",
+        "Nous étions deux développeurs, de novembre 2022 à janvier 2023. J'ai surtout travaillé sur l'interface React : découpage de la maquette en composants, tableau des avoirs avec ses variations, choix d'un réseau ou vue de tous les réseaux réunis.",
+        "La difficulté était de faire parler des sources qui ne se ressemblent pas. Les soldes viennent de Moralis, les transactions d'Alchemy, les prix de CoinGecko : il faut reconnaître le même jeton partout avant de pouvoir additionner quoi que ce soit.",
+        "Le projet est resté un prototype. Le dernier chantier, inachevé, déplaçait les calculs du navigateur vers un serveur Node.js.",
       ] },
     { id: "jardin-entreprises", titre: "Jardin d'entreprises", annee: 2021, domaines: ["web"],
       tags: [], resume: "Création de site, automatisation, hébergement et outils de gestion." },
