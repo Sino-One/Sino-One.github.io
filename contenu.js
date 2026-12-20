@@ -49,7 +49,8 @@ const CONTENU = {
   /* PROJETS
      id         unique, en minuscules avec des tirets (sert au lien direct)
      domaines   un ou plusieurs parmi "web", "data", "photo", "musique"
-     annee      facultatif ; sans année, le projet passe en fin de liste
+     annee      facultatif : une année (2024) ou "En cours", qui place le projet en tête ;
+                sans année, le projet passe en fin de liste
      phare      true pour l'afficher en grand en haut (3 au maximum)
      brouillon  true tant que la fiche n'est pas terminée
      texte      facultatif, un paragraphe par élément
@@ -68,12 +69,12 @@ const CONTENU = {
       resume: "Un journal intelligent qui relie vos idées entre elles, 100 % local par défaut.",
       texte: ["On écrit librement. L'IA extrait les concepts, les range dans des domaines que l'on valide, et pose une question ouverte quand deux idées éloignées se répondent.",
         "Le principe : l'IA propose, la personne décide. Rien n'entre en base sans relecture."] },
-    { id: "mangora", titre: "Mangora", domaines: ["web"], phare: true,
+    { id: "mangora", titre: "Mangora", annee: 2023, domaines: ["web"], phare: true,
       tags: ["React", "Node.js", "Express", "MongoDB"],
       resume: "Une plateforme qui sert d'annuaire du social, avec une carte des structures.",
       texte: ["Conception et développement complets, de l'interface React à l'API Node.js."],
       liens: { "Voir le site": "https://mangora-social.vercel.app" } },
-    { id: "stud-iff", titre: "Stud'IFF", domaines: ["web", "data"],
+    { id: "stud-iff", titre: "Stud'IFF", annee: "En cours", domaines: ["web", "data"],
       tags: ["React", "Node.js", "FastAPI", "PostgreSQL", "RAG", "Docker"],
       resume: "Une plateforme pédagogique pour organismes de formation, avec un assistant IA.",
       texte: ["Trois parcours : administration, formateur et apprenant.",

@@ -56,7 +56,7 @@ h1{font-size:clamp(40px,5vw,72px)}h1 span{display:block}
 #liste a{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.5fr) minmax(0,.9fr);gap:4px 24px;align-items:baseline;padding:18px 8px;border-bottom:1px solid var(--trait);text-decoration:none}
 #liste a:hover{background:var(--rouge);color:#fff}#liste a:hover *{color:#fff}
 #liste b{font-size:22px;line-height:1.15;letter-spacing:-.01em}#liste span{font-size:16px}
-#liste .an{color:var(--doux);font-variant-numeric:tabular-nums}#liste .do{color:var(--vif);font-weight:600;font-size:15px;text-align:right}
+#liste .an{color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}#liste .do{color:var(--vif);font-weight:600;font-size:15px;text-align:right}
 #liste em,#fiche em{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;padding:1px 8px;border-radius:4px;background:var(--cyan);color:var(--noir)}#liste a:hover em{color:var(--noir)}
 #liste .vide{padding:40px 8px}#plus{margin-top:28px}
 

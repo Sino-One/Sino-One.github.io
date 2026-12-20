@@ -118,7 +118,8 @@ if (!calme) {
 $("#formes").onclick = e => { const f = e.target.dataset.f; if (f) { clearInterval(cycle); forme(f, calme); } };
 
 /* ---------- Projets ---------- */
-const PAGE = 10, projets = C.projets.filter(p => C.brouillons || !p.brouillon).sort((a, b) => (b.annee || 0) - (a.annee || 0));
+const ordreAnnee = p => typeof p.annee === "number" ? p.annee : p.annee ? 1e4 : 0; // « En cours » d'abord
+const PAGE = 10, projets = C.projets.filter(p => C.brouillons || !p.brouillon).sort((a, b) => ordreAnnee(b) - ordreAnnee(a));
 const BROUILLON = `<em>Fiche en préparation</em>`;
 const etat = { d: "", q: "", t: "", n: PAGE };
 const visuel = p => p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<canvas data-d="${esc(p.forme || p.domaines.join())}" aria-hidden="true"></canvas>`;
