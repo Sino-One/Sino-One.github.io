@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinwan Meynaud</title>
+<meta name="claude:search" content="Portfolio personnel en français qui réunit développement web, data et machine learning, photographie et musique. On y filtre et cherche des projets, on ouvre une galerie photo, on écoute des morceaux et on lit une courte bio avec un parcours. Grand écran rouge avec une trame de points animée. Aussi appelé site vitrine ou book en ligne.">
+<meta name="description" content="Développement web JavaScript, data mining et machine learning en Python, photographie et musique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#projets">Aller aux projets</a>
+
+<header class="band">
+  <a class="nom" href="#accueil" data-nom>Portfolio</a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a><a href="#photos">Photos</a><a href="#musique">Musique</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="accueil" class="band">
+  <div class="intro">
+    <h1><span>Je code,</span> <span>je photographie,</span> <span>je compose.</span></h1>
+    <p>Développement web en JavaScript, data mining et machine learning en Python. Et, avec la même curiosité, des images et des sons.</p>
+    <p class="actions"><a class="bouton" href="#projets">Voir les projets</a><a class="lien" href="#contact">Me contacter</a></p>
+  </div>
+  <div class="trame">
+    <canvas id="trame" role="img" aria-label="Trame de points qui dessine tour à tour des accolades, un nuage de données, un diaphragme et une onde sonore"></canvas>
+    <div id="formes" role="group" aria-label="Choisir la forme de la trame">
+      <button type="button" data-f="web">Web</button><button type="button" data-f="data">Data</button><button type="button" data-f="photo">Photo</button><button type="button" data-f="musique">Musique</button>
+    </div>
+  </div>
+</section>
+
+<section id="projets" class="band">
+  <div class="large">
+    <h2>Projets</h2>
+    <div id="phares"></div>
+    <form id="filtres" role="search">
+      <div id="domaines" role="group" aria-label="Filtrer par domaine"></div>
+      <label class="champ"><span>Rechercher</span><input id="recherche" type="search" placeholder="Titre, sujet, outil" autocomplete="off"></label>
+      <label class="champ"><span>Technologie</span><select id="techno"></select></label>
+    </form>
+    <p id="compte" aria-live="polite"></p>
+    <ul id="liste"></ul>
+    <button id="plus" class="bouton" type="button">Afficher plus de projets</button>
+  </div>
+</section>
+
+<section id="photos" class="band">
+  <div class="large">
+    <div class="titre"><h2>Photos</h2><div id="series" role="group" aria-label="Filtrer par série"></div></div>
+    <p class="note" data-exemple="photos">Images d'exemple générées par un script, à remplacer par vos photos.</p>
+    <div id="galerie"></div>
+  </div>
+</section>
+
+<section id="musique" class="band">
+  <div class="large">
+    <h2>Musique</h2>
+    <p class="note" data-exemple="musique">Courtes boucles d'exemple synthétisées, à remplacer par vos morceaux.</p>
+    <ol id="morceaux"></ol>
+  </div>
+</section>
+
+<section id="apropos" class="band">
+  <div class="large">
+    <h2>À propos</h2>
+    <div class="moi">
+      <div><img id="portrait" alt="" hidden><div id="bio"></div><a id="cv" class="bouton" hidden>Voir mon CV (PDF)</a></div>
+      <div><h3>Parcours</h3><ol id="parcours"></ol><h3>Outils</h3><dl id="outils"></dl></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="large">
+    <h2>Un projet, une image, un son&nbsp;? Écrivez-moi.</h2>
+    <a id="email" href="#contact"></a>
+    <div id="reseaux"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><span data-nom></span><a href="#accueil">Retour en haut</a></footer>
+
+<div id="lecteur" role="region" aria-label="Lecteur audio" hidden>
+  <button id="lecture" type="button" aria-label="Pause"></button>
+  <b id="enCours"></b>
+  <input id="position" type="range" min="0" max="1000" value="0" aria-label="Position dans le morceau">
+  <span id="temps"></span>
+  <button id="fermer" type="button" aria-label="Fermer le lecteur"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<dialog id="fiche" aria-labelledby="ficheTitre"></dialog>
+<dialog id="visionneuse" aria-label="Photo en grand">
+  <img alt="">
+  <p></p>
+  <button type="button" data-v="-1" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" data-v="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" data-v="0" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

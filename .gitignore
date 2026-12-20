@@ -1,0 +1,15 @@
+# Réglages locaux
+.claude/
+
+# Système et éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Photos et sons originaux, trop lourds pour le dépôt
+originaux/
+
+# Fiches de projets pas encore prêtes
+brouillons.js
