@@ -7,6 +7,7 @@ Ouvrez `index.html` dans un navigateur : aucune installation n'est nécessaire.
 - **Musique** : MP3 dans `musique/`.
 - **Démos** : un fichier par démo dans `demos/`, relié au projet par le champ `demo`.
 - **Couleurs** : les variables en haut de `style.css`.
+- **Après chaque modification** : changez le numéro `?v=` des trois fichiers dans `index.html` (par exemple la date et l'heure). Sinon, un visiteur récent peut garder l'ancienne version jusqu'à 10 minutes.
 - Avant la mise en ligne, dans `contenu.js` : passez les `exemples` et `brouillons` à `false`.
 
 ## Mettre en ligne
