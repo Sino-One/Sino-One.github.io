@@ -53,7 +53,7 @@ const CONTENU = {
      phare      true pour l'afficher en grand en haut (3 au maximum)
      brouillon  true tant que la fiche n'est pas terminée
      texte      facultatif, un paragraphe par élément
-     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs", "turf", "treas")
+     forme      facultatif, dessin en points à la place de ceux des domaines ("echecs", "turf", "treas", "tuteur")
      demo       facultatif, nom d'un fichier du dossier demos/ (ex. "echecs")
      image      facultatif, ex. "photos/mon-projet.jpg"
      liens      facultatif, ex. { "Voir le site": "https://…", "Code": "https://…" } */
@@ -109,6 +109,15 @@ const CONTENU = {
         "Nous étions deux développeurs, de novembre 2022 à janvier 2023. J'ai surtout travaillé sur l'interface React : découpage de la maquette en composants, tableau des avoirs avec ses variations, choix d'un réseau ou vue de tous les réseaux réunis.",
         "La difficulté était de faire parler des sources qui ne se ressemblent pas. Les soldes viennent de Moralis, les transactions d'Alchemy, les prix de CoinGecko : il faut reconnaître le même jeton partout avant de pouvoir additionner quoi que ce soit.",
         "Le projet est resté un prototype. Le dernier chantier, inachevé, déplaçait les calculs du navigateur vers un serveur Node.js.",
+      ] },
+    { id: "llm-education", titre: "LLM et éducation", annee: 2026, domaines: ["data"], forme: "tuteur",
+      tags: ["Python", "Ollama", "RAG", "FastAPI", "Qdrant", "Docker", "LoRA"],
+      resume: "Un tuteur de programmation qui guide l'élève vers la solution au lieu de la lui donner.",
+      texte: [
+        "L'idée vient d'un constat de formateur : un chatbot qui donne le code tout fait court-circuite l'apprentissage. Un bon tuteur pose des questions, donne des pistes et laisse l'élève trouver. Contrainte posée dès le départ : des modèles libres qui tournent en local.",
+        "2024. Quatre modèles de code (Gemma, Magicoder, Granite Code, Notus) reçoivent les mêmes questions d'élèves. Chaque réponse est comparée à une réponse modèle qui guide et à une autre qui donne la solution. L'essai, sur trois questions seulement, montre surtout les limites de la mesure : une réponse qui livre tout le code peut ressembler à la bonne.",
+        "2025. Un jeu d'exemples prend forme : le code de l'élève, l'erreur obtenue, l'indice attendu. Il sert à des essais de spécialisation de modèles (Gemma 2, Mistral 7B, LoRA), suivis dans Weights & Biases.",
+        "2026. PedagoRAGApi, une API qui répond à partir des supports du cours. Le formateur dépose ses PDF, découpés et indexés dans Qdrant. Le modèle (Qwen 2.5, via Ollama) répond en citant les pages utilisées. Si rien de proche n'est trouvé, l'API le dit au lieu d'inventer. Chaque question est journalisée pour que le formateur garde la main.",
       ] },
     { id: "jardin-entreprises", titre: "Jardin d'entreprises", annee: 2021, domaines: ["web"],
       tags: [], resume: "Création de site, automatisation, hébergement et outils de gestion." },

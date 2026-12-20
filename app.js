@@ -54,6 +54,11 @@ const FORMES = {
     const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#777"); c.fillStyle = g;
     [[6, 3], [23, 5], [40, 7]].forEach(([x, n]) => { for (let i = 0; i < n; i++) { c.beginPath(); c.roundRect(x, 49 - i * 7, 16, 5, 2); c.fill(); } });
   },
+  tuteur(c) { // une bulle de dialogue, trois points de suspension
+    const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#777"); c.fillStyle = g;
+    c.beginPath(); c.roundRect(5, 10, 52, 34, 10); c.moveTo(16, 43); c.lineTo(12, 56); c.lineTo(28, 43); c.fill();
+    c.fillStyle = "#000"; for (const x of [19, 31, 43]) { c.beginPath(); c.arc(x, 27, 3.5, 0, 7); c.fill(); }
+  },
   turf(c) { // un fer à cheval
     const g = c.createLinearGradient(6, 0, 56, 0); g.addColorStop(0, "#fff"); g.addColorStop(1, "#666"); c.strokeStyle = g; c.lineWidth = 11;
     c.beginPath(); c.moveTo(17, 55); c.bezierCurveTo(4, 30, 8, 9, 31, 9); c.bezierCurveTo(54, 9, 58, 30, 45, 55); c.stroke();
